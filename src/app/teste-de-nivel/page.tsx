@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { LevelTestWizard } from '@/components/test/LevelTestWizard';
-import { Award } from 'lucide-react';
+import { LevelTestLanguagePicker } from '@/components/test/LevelTestLanguagePicker';
 
 export const metadata: Metadata = {
   title: 'Teste de nível de Inglês Online gratuito (CEFR) | Snowfield Languages',
@@ -19,6 +19,7 @@ export default function TesteDeNivelPage() {
           <p className="text-sm sm:text-base text-secondary-600 max-w-xl mx-auto">
             São 28 questões de múltipla escolha, do nível A1 ao C1. Leva uns 10 minutos e o progresso fica salvo.
           </p>
+          <LevelTestLanguagePicker current="ingles" />
         </div>
 
         {/* Wizard Interativo */}

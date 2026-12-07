@@ -43,9 +43,14 @@ export const cefrRanges: CefrResultRange[] = [
   },
 ];
 
-export function calculateCefrLevel(correctCount: number): CefrResultRange {
+/** As faixas acima foram feitas para o teste de inglês (28 questões). */
+const BASE_TOTAL = 28;
+
+export function calculateCefrLevel(correctCount: number, totalQuestions: number = BASE_TOTAL): CefrResultRange {
+  // Testes com outro número de questões são convertidos para a mesma escala.
+  const scaled = Math.round((correctCount * BASE_TOTAL) / totalQuestions);
   const found = cefrRanges.find(
-    (range) => correctCount >= range.scoreRange[0] && correctCount <= range.scoreRange[1]
+    (range) => scaled >= range.scoreRange[0] && scaled <= range.scoreRange[1]
   );
   return found || cefrRanges[0];
 }

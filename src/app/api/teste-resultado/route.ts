@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sendLeadEmail } from '@/lib/email';
 import { LeadFormData } from '@/types';
-import { englishQuestions } from '@/content/questoes/ingles';
+import { getLevelTest } from '@/content/questoes';
 
 function escapeHtml(str: string): string {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -14,6 +14,7 @@ const testResultSchema = z.object({
   email: z.string().email('E-mail válido é obrigatório'),
   lgpdConsent: z.boolean().refine(val => val === true, 'Consentimento é obrigatório'),
   language: z.string().default('Inglês'),
+  languageSlug: z.string().default('ingles'),
   level: z.string(),
   totalScore: z.number(),
   totalQuestions: z.number(),
@@ -41,6 +42,7 @@ export async function POST(req: NextRequest) {
     }
 
     const data = parsed.data;
+    const questions = (getLevelTest(data.languageSlug) ?? getLevelTest('ingles')!).questions;
 
     // Formata os detalhes do teste para o e-mail
     const testDetails = `
@@ -60,7 +62,7 @@ export async function POST(req: NextRequest) {
           <th style="padding: 6px; border: 1px solid #cddde5;">Resposta do aluno</th>
           <th style="padding: 6px; border: 1px solid #cddde5;">Resposta correta</th>
         </tr>
-        ${englishQuestions
+        ${questions
           .map((q, i) => {
             const chosenId = data.answers[String(q.id)];
             const chosen = q.options.find((o) => o.id === chosenId);
@@ -88,7 +90,7 @@ export async function POST(req: NextRequest) {
       pageSource: '/teste-de-nivel',
     };
 
-    const subject = `[Teste de Nível] ${data.name} – Nível ${data.level} (${data.totalScore}/${data.totalQuestions})`;
+    const subject = `[Teste de Nível – ${data.language}] ${data.name} – Nível ${data.level} (${data.totalScore}/${data.totalQuestions})`;
 
     const sent = await sendLeadEmail(leadPayload, {
       subject,

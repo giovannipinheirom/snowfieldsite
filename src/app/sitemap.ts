@@ -1,3 +1,4 @@
+import { levelTests } from '@/content/questoes';
 import { MetadataRoute } from 'next';
 import { languagesData } from '@/content/idiomas';
 import { coursesData } from '@/content/cursos';
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/preparatorios`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/cursos`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/teste-de-nivel`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    ...levelTests.filter((t) => t.slug !== 'ingles').map((t) => ({ url: `${baseUrl}/teste-de-nivel/${t.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${baseUrl}/contato`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/politica-de-privacidade`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];

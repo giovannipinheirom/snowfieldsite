@@ -30,7 +30,9 @@ src/
 │   ├── depoimentos.ts        # Depoimentos reais de alunos e responsáveis
 │   ├── faq.ts                # Perguntas e respostas frequentes (FAQ)
 │   └── questoes/
-│       └── ingles.ts         # 28 questões progressivas A1-C1 do teste de nível
+│       ├── index.ts          # Lista de testes de nível por idioma
+│       ├── ingles.ts         # 28 questões A1-C1 (inglês)
+│       └── *.ts              # 20 questões A1-C1 por idioma (espanhol, francês, italiano, alemão, português, japonês)
 ├── app/
 │   ├── page.tsx              # Home com hero, seletor de público e seções
 │   ├── metodologia/          # Metodologia pedagógica e jornada
@@ -65,7 +67,10 @@ src/
    RESEND_API_KEY=re_1234567890abcdef
 
    # E-mail onde a coordenação receberá os leads e testes
-   LEADS_TO_EMAIL=pedagogico@snowfieldlanguages.com.br
+   LEADS_TO_EMAIL=pedagogico@snowfieldlanguages.com
+
+   # Remetente dos e-mails. O domínio precisa estar verificado no Resend.
+   RESEND_FROM_EMAIL="Snowfield Languages <noreply@snowfieldlanguages.com>"
 
    # Google Analytics 4 (Opcional - só dispara após aceite de cookies)
    NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
@@ -74,7 +79,7 @@ src/
    NEXT_PUBLIC_META_PIXEL_ID=123456789012345
    ```
 
-> **Nota de Desenvolvimento:** Caso você rode o projeto sem a chave `RESEND_API_KEY`, o sistema não quebra: os envios de formulário e testes de nível são simulados e registrados diretamente com formatação legível no console do servidor (`{"simulated": true}`).
+> **Atenção:** sem a chave `RESEND_API_KEY`, nenhum e-mail é enviado: os formulários e testes de nível só aparecem no log do servidor (`{"simulated": true}`). Em produção a chave é obrigatória. Passo a passo em [`docs/resend.md`](docs/resend.md).
 
 ---
 

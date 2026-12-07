@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { englishQuestions } from '@/content/questoes/ingles';
+import { getLevelTest } from '@/content/questoes';
 import { calculateCefrLevel } from '@/lib/cefr';
 import { formatPhoneNumber } from '@/lib/phone';
 import { whatsappLink } from '@/lib/whatsapp';
@@ -23,10 +23,12 @@ import {
   Loader2
 } from 'lucide-react';
 
-const STORAGE_KEY = 'snowfield_english_level_test_progress';
-
-export const LevelTestWizard: React.FC = () => {
-  const questions = englishQuestions;
+export const LevelTestWizard: React.FC<{ languageSlug?: string }> = ({ languageSlug = 'ingles' }) => {
+  const test = getLevelTest(languageSlug)!;
+  const questions = test.questions;
+  const languageName = test.name;
+  const isEnglish = languageSlug === 'ingles';
+  const STORAGE_KEY = isEnglish ? 'snowfield_english_level_test_progress' : `snowfield_${languageSlug}_level_test_progress`;
   const totalQuestions = questions.length;
 
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -60,7 +62,7 @@ export const LevelTestWizard: React.FC = () => {
     } catch (err) {
       console.warn('Não foi possível ler localStorage do teste:', err);
     }
-  }, [totalQuestions]);
+  }, [totalQuestions, STORAGE_KEY]);
 
   // Salva progresso no localStorage a cada resposta
   const saveProgress = (newAnswers: Record<number, string>, nextIdx: number) => {
@@ -91,7 +93,7 @@ export const LevelTestWizard: React.FC = () => {
       saveProgress(answers, nextIdx);
     } else {
       // Chegou ao fim: abre o modal de lead antes do resultado
-      trackEvent({ name: 'test_complete', properties: { language: 'Inglês', level: 'pre_result', score: Object.keys(answers).length } });
+      trackEvent({ name: 'test_complete', properties: { language: languageName, level: 'pre_result', score: Object.keys(answers).length } });
       setShowLeadGate(true);
     }
   };
@@ -154,7 +156,7 @@ export const LevelTestWizard: React.FC = () => {
       }
     });
 
-    const calculatedLevel = calculateCefrLevel(totalScore);
+    const calculatedLevel = calculateCefrLevel(totalScore, totalQuestions);
     setResult(calculatedLevel);
     setScoreData({ totalScore, scoresByLevel });
 
@@ -168,7 +170,8 @@ export const LevelTestWizard: React.FC = () => {
           phone: leadPhone,
           email: leadEmail,
           lgpdConsent,
-          language: 'Inglês',
+          language: languageName,
+          languageSlug,
           level: calculatedLevel.level,
           totalScore,
           totalQuestions,
@@ -179,7 +182,7 @@ export const LevelTestWizard: React.FC = () => {
 
       trackEvent({
         name: 'test_complete',
-        properties: { language: 'Inglês', level: calculatedLevel.level, score: totalScore },
+        properties: { language: languageName, level: calculatedLevel.level, score: totalScore },
       });
 
       // Limpa armazenamento local
@@ -207,7 +210,7 @@ export const LevelTestWizard: React.FC = () => {
   // TELA DE RESULTADO
   // ==========================================
   if (isFinished && result && scoreData) {
-    const waResultMsg = `Olá! Acabei de fazer o teste de nível de inglês no site da Snowfield Languages. Meu resultado foi ${result.level} (${scoreData.totalScore}/${totalQuestions} acertos). Gostaria de agendar uma aula experimental para este nível!`;
+    const waResultMsg = `Olá! Acabei de fazer o teste de nível de ${languageName.toLowerCase()} no site da Snowfield Languages. Meu resultado foi ${result.level} (${scoreData.totalScore}/${totalQuestions} acertos). Gostaria de agendar uma aula experimental para este nível!`;
     const waUrl = whatsappLink(waResultMsg);
 
     return (
@@ -255,14 +258,14 @@ export const LevelTestWizard: React.FC = () => {
               <span>Curso mais recomendado para o seu perfil:</span>
             </h3>
             <div className="text-lg font-extrabold text-primary-900 mb-2">
-              {result.recommendedCourse}
+              {isEnglish ? result.recommendedCourse : `Aulas de ${languageName} a partir do nível ${result.level}`}
             </div>
             <p className="text-xs text-primary-800 leading-relaxed mb-4">
               Nossa rede de professores adapta o material para preencher lacunas de vocabulário e acelerar sua fala sem estresse.
             </p>
-            {result.courseSlug && (
+            {(result.courseSlug || !isEnglish) && (
               <Link
-                href={`/${result.courseSlug}`}
+                href={isEnglish ? `/${result.courseSlug}` : `/idiomas/${languageSlug}`}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-700 hover:text-primary-900 underline underline-offset-4"
               >
                 <span>Ver detalhes da grade deste curso</span>
