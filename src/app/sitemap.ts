@@ -3,7 +3,7 @@ import { languagesData } from '@/content/idiomas';
 import { coursesData } from '@/content/cursos';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.snowfieldlanguages.com.br';
+  const baseUrl = 'https://www.snowfieldlanguages.com';
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [

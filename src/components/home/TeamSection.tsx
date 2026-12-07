@@ -12,10 +12,10 @@ export const TeamSection: React.FC<{ showLink?: boolean; id?: string }> = ({ sho
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-secondary-900 tracking-tight">
-            Quem faz a escola
+            Nossa rede de professores
           </h2>
           <p className="mt-3 text-sm sm:text-base text-secondary-600">
-            Cada professora leva para a aula o que gosta fora dela.
+            Cada um leva para a aula o que gosta fora dela.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export const TeamSection: React.FC<{ showLink?: boolean; id?: string }> = ({ sho
               href="/sobre"
               className="inline-flex items-center gap-2 font-bold text-primary-600 hover:text-primary-700"
             >
-              Conheça nossa história <ArrowRight className="w-4 h-4" />
+              Conheça a nossa história <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         )}

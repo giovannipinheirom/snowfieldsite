@@ -25,9 +25,8 @@ export interface SiteContactInfo {
   };
   officeHours: {
     time: string;
-    daysPlaceholder: string; // [DIAS DA SEMANA]
+    days: string;
   };
-  languagesPlaceholder: string; // [LISTAR IDIOMAS]
   services: string[];
   peakEnrollmentMonths: string[];
   seasonalBanner: {

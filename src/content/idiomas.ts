@@ -316,4 +316,122 @@ export const languagesData: LanguageItem[] = [
       'Metodologia comunicativa sem decoreba',
     ],
   },
+  {
+    id: 'portugues',
+    slug: 'portugues',
+    name: 'Português',
+    badge: 'Para estrangeiros',
+    shortDescription: 'Português para estrangeiros que moram, trabalham ou vão viver no Brasil.',
+    longDescription: 'Para quem chegou ao Brasil (ou está de mudança) e quer se virar no dia a dia, no trabalho e nas conversas com os amigos. As aulas partem da sua rotina real: mercado, banco, médico, reuniões e, claro, o jeitinho brasileiro de falar.',
+    targetAudience: 'Estrangeiros que moram ou trabalham no Brasil, expatriados e suas famílias, e falantes de espanhol que querem destravar o português.',
+    typicalActivities: [
+      'Situações reais do dia a dia: padaria, mercado, transporte e aluguel',
+      'Gírias e expressões que os brasileiros usam de verdade',
+      'Simulação de reuniões e e-mails para quem trabalha em empresas brasileiras',
+      'Música, novela e futebol como ponto de partida para a conversa',
+    ],
+    levels: [
+      {
+        level: 'A1',
+        title: 'Iniciante',
+        whatYouLearn: 'Apresentar-se, pedir comida, perguntar preços e se localizar na cidade.',
+      },
+      {
+        level: 'A2',
+        title: 'Básico',
+        whatYouLearn: 'Falar sobre a rotina, marcar compromissos, ir ao médico e resolver pequenos problemas.',
+      },
+      {
+        level: 'B1',
+        title: 'Intermediário',
+        whatYouLearn: 'Conversar com colegas de trabalho, dar opiniões e entender o português falado rápido.',
+      },
+    ],
+    usefulPhrases: [
+      {
+        phrase: 'Me vê um pão de queijo e um cafezinho, por favor.',
+        hint: 'Pedindo o clássico na padaria',
+        translation: 'I\'d like a cheese bread and a small coffee, please.',
+      },
+      {
+        phrase: 'Tudo bem? Tudo joia!',
+        hint: 'O cumprimento mais brasileiro que existe',
+        translation: 'How are you? All good!',
+      },
+      {
+        phrase: 'Onde fica o ponto de ônibus mais perto?',
+        hint: 'Procurando transporte na cidade',
+        translation: 'Where is the nearest bus stop?',
+      },
+      {
+        phrase: 'Estou aprendendo português na Snowfield Languages!',
+        hint: 'Compartilhando seu aprendizado',
+        translation: 'I\'m learning Portuguese at Snowfield Languages!',
+      },
+    ],
+    highlights: [
+      'Aulas a partir da sua rotina no Brasil',
+      'Português do dia a dia e do trabalho',
+      'Aulas online para qualquer lugar e presenciais em SBC',
+    ],
+  },
+  {
+    id: 'japones',
+    slug: 'japones',
+    name: 'Japonês',
+    badge: 'Cultura e conversação',
+    shortDescription: 'Japonês com cultura, culinária e conversa, do hiragana às primeiras conversas.',
+    longDescription: 'Aprender japonês é entrar em outra forma de ver o mundo. Nas aulas você aprende a ler e escrever hiragana e katakana, começa a conversar desde cedo e conhece a cultura por dentro: comida, anime, viagens e o jeito japonês de se comunicar.',
+    targetAudience: 'Descendentes que querem se reconectar com a família, fãs de anime e cultura pop, viajantes e profissionais que trabalham com empresas japonesas.',
+    typicalActivities: [
+      'Leitura e escrita de hiragana e katakana com jogos',
+      'Aulas de culinária japonesa com o vocabulário da receita',
+      'Simulação de viagem: restaurante, trem e hotel no Japão',
+      'Conversas sobre anime, música e cultura japonesa',
+    ],
+    levels: [
+      {
+        level: 'A1',
+        title: 'Iniciante (N5)',
+        whatYouLearn: 'Hiragana e katakana, apresentar-se, números, horas e pedir comida.',
+      },
+      {
+        level: 'A2',
+        title: 'Básico (N4)',
+        whatYouLearn: 'Primeiros kanjis, falar sobre a rotina, fazer compras e se virar numa viagem.',
+      },
+      {
+        level: 'B1',
+        title: 'Intermediário (N3)',
+        whatYouLearn: 'Conversas do dia a dia com mais naturalidade e leitura de textos simples.',
+      },
+    ],
+    usefulPhrases: [
+      {
+        phrase: 'すみません、これはいくらですか？ (Sumimasen, kore wa ikura desu ka?)',
+        hint: 'Perguntando o preço de algo',
+        translation: 'Com licença, quanto custa isso?',
+      },
+      {
+        phrase: 'いただきます！ (Itadakimasu!)',
+        hint: 'Dito antes de começar a comer',
+        translation: 'Obrigado pela comida! (antes da refeição)',
+      },
+      {
+        phrase: '駅はどこですか？ (Eki wa doko desu ka?)',
+        hint: 'Procurando a estação de trem',
+        translation: 'Onde fica a estação?',
+      },
+      {
+        phrase: 'よろしくお願いします (Yoroshiku onegaishimasu)',
+        hint: 'Ao conhecer alguém novo',
+        translation: 'Prazer em conhecer, conto com você.',
+      },
+    ],
+    highlights: [
+      'Hiragana e katakana desde as primeiras aulas',
+      'Cultura e culinária japonesa dentro da aula',
+      'Aulas online para todo o país e presenciais em SBC',
+    ],
+  },
 ];

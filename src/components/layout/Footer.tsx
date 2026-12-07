@@ -2,13 +2,12 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { siteConfig } from '@/content/site';
+import { coursesData } from '@/content/cursos';
 import { whatsappLink } from '@/lib/whatsapp';
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import {
   Phone, 
   Mail, 
   Clock, 
-  MapPinOff, 
   Globe2,
   ShieldCheck
 } from 'lucide-react';
@@ -32,14 +31,8 @@ export const Footer: React.FC = () => {
               </div>
             </div>
             <p className="text-sm text-secondary-400 leading-relaxed">
-              Escola de idiomas desde {siteConfig.sinceYear}. Aulas para alunos de 4 a 90 anos, online e em São Bernardo do Campo.
+              Escola de idiomas desde {siteConfig.sinceYear}. Aulas para todas as idades, online e em São Bernardo do Campo.
             </p>
-            <div className="flex items-start gap-2 text-xs text-secondary-400 bg-secondary-800/60 p-3 rounded-lg border border-secondary-700/50">
-              <MapPinOff className="w-4 h-4 text-primary-400 shrink-0 mt-0.5" />
-              <span>
-                <strong>Sem sede física:</strong> {siteConfig.locationDescription}
-              </span>
-            </div>
           </div>
 
           {/* Coluna 2: Navegação & Programas */}
@@ -48,29 +41,16 @@ export const Footer: React.FC = () => {
               Cursos
             </h4>
             <ul className="space-y-2 text-sm">
+              {coursesData.map((course) => (
+                <li key={course.slug}>
+                  <Link href={`/cursos/${course.slug}`} className="hover:text-primary-400 transition-colors ">
+                    <span>{course.title}</span>
+                  </Link>
+                </li>
+              ))}
               <li>
-                <Link href="/ingles-regular" className="hover:text-primary-400 transition-colors ">
-                  <span>Inglês regular</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/aulas-em-condominios" className="hover:text-primary-400 transition-colors ">
-                  <span>Aulas em condomínios</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/aulas-corporativas" className="hover:text-primary-400 transition-colors ">
-                  <span>Aulas para empresas</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/intensivo-para-viagens" className="hover:text-primary-400 transition-colors ">
-                  <span>Intensivo para viagens</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/preparatorios" className="hover:text-primary-400 transition-colors ">
-                  <span>Preparatórios (TOEFL, Cambridge, Duolingo)</span>
+                <Link href="/#traducoes" className="hover:text-primary-400 transition-colors ">
+                  <span>Traduções de documentos</span>
                 </Link>
               </li>
               <li>
@@ -112,10 +92,15 @@ export const Footer: React.FC = () => {
                   <span>Italiano</span>
                 </Link>
               </li>
-              <li className="pt-1">
-                <span className="text-xs text-secondary-400">
-                  Também: {siteConfig.languagesPlaceholder}
-                </span>
+              <li>
+                <Link href="/idiomas/portugues" className="hover:text-primary-400 transition-colors ">
+                  <span>Português para estrangeiros</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/idiomas/japones" className="hover:text-primary-400 transition-colors ">
+                  <span>Japonês</span>
+                </Link>
               </li>
             </ul>
           </div>
@@ -162,8 +147,7 @@ export const Footer: React.FC = () => {
                 <div>
                   <span className="text-secondary-300 font-medium">Atendimento:</span>
                   <div className="mt-0.5">
-                    {siteConfig.officeHours.time},{' '}
-                    <PlaceholderBadge text={siteConfig.officeHours.daysPlaceholder} />
+                    {siteConfig.officeHours.days}, das {siteConfig.officeHours.time}
                   </div>
                 </div>
               </li>

@@ -1,8 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { whatsappLink } from '@/lib/whatsapp';
-import { PreEnrollmentForm } from '@/components/forms/PreEnrollmentForm';
+import { coursesData } from '@/content/cursos';
 import { 
   Plane, 
   Luggage, 
@@ -18,10 +17,12 @@ import {
 
 export const metadata: Metadata = {
   title: 'Intensivo de Inglês para viagens | destrave seu embarque',
-  description: 'Curso intensivo e prático de inglês e espanhol para viagens. Aprenda a se comunicar em aeroportos, hotéis, restaurantes e emergências.',
+  description: 'Curso intensivo de inglês para viagem em videoaulas: 12 horas à sua disposição para aprender a se comunicar em aeroportos, hotéis, restaurantes e emergências.',
 };
 
 export default function IntensivoViagensPage() {
+  const course = coursesData.find((c) => c.id === 'intensivo-ingles-viagem')!;
+  const buyUrl = course.checkoutUrl || whatsappLink('Olá! Quero comprar o Curso intensivo de inglês para viagem.');
   const modules = [
     {
       title: '1. No aeroporto & imigração',
@@ -60,28 +61,30 @@ export default function IntensivoViagensPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
           <h1 className="text-3xl sm:text-5xl font-black text-secondary-900 tracking-tight">
-            Intensivo para viagens
+            Curso intensivo de inglês para viagem
           </h1>
           <p className="text-base sm:text-lg text-secondary-600 leading-relaxed">
-            Viagem marcada? Em algumas semanas a gente treina o que você vai precisar falar lá fora, sem ficar preso em gramática.
+            Viagem marcada? São {course.duration}: você assiste às aulas, pausa, faz os exercícios e volta quando quiser. Sem ficar preso em gramática.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href={whatsappLink('Olá! Vim pela página do Intensivo para Viagens e gostaria de informações sobre turmas e horários!')}
+              href={buyUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all"
             >
-              <MessageCircle className="w-5 h-5 fill-white/20" />
-              <span>Garantir vaga rápida no WhatsApp</span>
+              <span>Comprar agora por {course.price}</span>
             </a>
-            <Link
-              href="/cursos"
+            <a
+              href={whatsappLink('Olá! Tenho dúvidas sobre o Curso intensivo de inglês para viagem.')}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-secondary-900 hover:bg-secondary-800 text-white font-bold py-3.5 px-6 rounded-xl transition-colors"
             >
-              <span>Ver catálogo de cursos</span>
-            </Link>
+              <MessageCircle className="w-5 h-5 fill-white/20" />
+              <span>Tirar dúvidas com o coordenador</span>
+            </a>
           </div>
         </div>
 
@@ -92,7 +95,7 @@ export default function IntensivoViagensPage() {
               O que você aprende no curso intensivo?
             </h2>
             <p className="text-sm text-secondary-600 mt-2">
-              Seis módulos desenhados para dar autonomia imediata a qualquer viajante:
+              Módulos pensados para dar autonomia imediata a qualquer viajante:
             </p>
           </div>
 
@@ -112,17 +115,19 @@ export default function IntensivoViagensPage() {
           </div>
         </div>
 
-        {/* Formulário de Interesse */}
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-secondary-900">
-              Solicitar informações do intensivo para viagens
-            </h3>
-            <p className="text-xs sm:text-sm text-secondary-600 mt-1">
-              Diga quando é sua viagem para alinharmos a carga horária perfeita:
-            </p>
-          </div>
-          <PreEnrollmentForm initialLanguage="Inglês" isCompact={false} />
+        {/* Compra */}
+        <div className="max-w-3xl mx-auto p-8 sm:p-10 rounded-3xl bg-secondary-900 text-white text-center space-y-5">
+          <h3 className="text-2xl sm:text-3xl font-black">{course.title}</h3>
+          <p className="text-sm text-secondary-300">{course.duration} • {course.workload}</p>
+          <div className="text-4xl font-black text-primary-300">{course.price}</div>
+          <a
+            href={buyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-colors text-base"
+          >
+            Comprar agora
+          </a>
         </div>
       </div>
     </div>

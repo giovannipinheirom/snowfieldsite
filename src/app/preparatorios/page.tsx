@@ -15,7 +15,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Preparatório TOEFL, Cambridge & Duolingo English Test | Snowfield',
-  description: 'Treinamento intensivo para certificações internacionais de proficiência: TOEFL iBT, Cambridge B2/C1 e Duolingo English Test. Simulados e correção com professores.',
+  description: 'Treinamento intensivo para certificações internacionais de proficiência: TOEFL iBT, Cambridge B2/C1 e Duolingo English Test. Simulados e correção com a nossa rede de professores.',
 };
 
 export default function PreparatoriosPage() {

@@ -16,7 +16,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Curso de Inglês regular | aulas Online e presenciais em SBC',
-  description: 'Aulas de inglês personalizadas para crianças, adolescentes e adultos de 4 a 90 anos. Fale desde a primeira aula com professores dedicados.',
+  description: 'Aulas de inglês personalizadas para crianças, adolescentes e adultos, para todas as idades. Fale desde a primeira aula com a nossa rede de professores.',
 };
 
 export default function InglesRegularPage() {
@@ -25,7 +25,7 @@ export default function InglesRegularPage() {
     'Material didático atualizado e interativo incluso',
     'Acompanhamento individual de pronúncia e vocabulário',
     'Turmas em condomínios (SBC) ou online ao vivo para todo o país',
-    'Plantão de dúvidas direto com os professores',
+    'Plantão de dúvidas direto com a nossa rede de professores',
     'Sem taxas ocultas ou contratos abusivos',
   ];
 
@@ -64,7 +64,7 @@ export default function InglesRegularPage() {
           <div className="p-8 rounded-3xl bg-secondary-50 border border-secondary-200">
             <h3 className="text-xl font-bold text-secondary-900 mb-2">Público atendido</h3>
             <p className="text-sm text-secondary-600 leading-relaxed mb-4">
-              Atendemos alunos de <strong>4 a 90 anos</strong>, com divisão pedagógica em turmas Kids (4-8 anos), Teens (9-14 anos), Jovens e Adultos.
+              Temos <strong>aulas para todas as idades</strong>, com divisão pedagógica em turmas Kids (4-8 anos), Teens (9-14 anos), Jovens e Adultos.
             </p>
           </div>
 

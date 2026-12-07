@@ -68,12 +68,23 @@ export default async function LanguageDetailPage({ params }: LanguagePageProps) 
               <MessageCircle className="w-5 h-5 fill-white/20" />
               <span>Agendar aula de {lang.name}</span>
             </a>
-            <Link
-              href="/teste-de-nivel"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-secondary-900 hover:bg-secondary-800 text-white font-bold py-3.5 px-6 rounded-xl transition-colors"
-            >
-              <span>Fazer teste de nível online</span>
-            </Link>
+            {lang.slug === 'ingles' ? (
+              <Link
+                href="/teste-de-nivel"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-secondary-900 hover:bg-secondary-800 text-white font-bold py-3.5 px-6 rounded-xl transition-colors"
+              >
+                <span>Fazer teste de nível online</span>
+              </Link>
+            ) : (
+              <a
+                href={whatsappLink(`Olá! Gostaria de fazer o teste de nível de ${lang.name}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-secondary-900 hover:bg-secondary-800 text-white font-bold py-3.5 px-6 rounded-xl transition-colors"
+              >
+                <span>Entre em contato com a coordenadora e faça seu teste de nível</span>
+              </a>
+            )}
           </div>
         </div>
 

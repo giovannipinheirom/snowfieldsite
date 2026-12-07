@@ -2,7 +2,7 @@
  * NOSSA HISTÓRIA. Fonte: CV institucional Snowfield 2026.
  */
 export const historyIntro = [
-  'Após anos de experiência na coordenação pedagógica de diversas escolas de idiomas, percebemos que havia a necessidade de um método menos engessado e mais espontâneo.',
+  'Após anos de experiência na coordenação pedagógica de diversas escolas de idiomas, percebemos que havia a necessidade de um método mais espontâneo, feito para pessoas reais.',
   'Entendemos que cada pessoa aprende de forma diferente e não necessariamente um livro fará com que aprendam. Estudamos a história de cada aluno e assim criamos ferramentas para ensiná-lo.',
 ];
 
@@ -12,7 +12,7 @@ export const historyTimeline = [
   {
     year: '2019',
     title: 'O começo, dentro das empresas',
-    text: 'A Snowfield Languages foi aberta em janeiro de 2019 com aulas presenciais de inglês para negócios dentro de empresas como Serasa Experian e Banco Volkswagen. Simulações de reuniões em inglês, discussão de case studies e action plans criados pelos alunos, que levavam esse conhecimento para suas reuniões reais.',
+    text: 'A Snowfield Languages foi aberta em janeiro de 2019 com aulas presenciais de inglês para negócios dentro de empresas como a Serasa Experian. Simulações de reuniões em inglês, discussão de case studies e action plans criados pelos alunos, que levavam esse conhecimento para suas reuniões reais.',
   },
   {
     year: '2020',
@@ -31,6 +31,6 @@ export const historyTimeline = [
   },
 ];
 
-export const partnerCompanies = ['Serasa Experian', 'Banco Volkswagen', 'GFT Technologies', 'T-Systems'];
+export const partnerCompanies = ['Serasa Experian', 'RB Asset', 'GFT Technologies', 'T-Systems'];
 
 export const allLanguages = ['Inglês', 'Espanhol', 'Francês', 'Italiano', 'Alemão', 'Português', 'Japonês'];

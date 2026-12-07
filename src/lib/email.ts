@@ -2,7 +2,9 @@ import { Resend } from 'resend';
 import { LeadFormData } from '@/types';
 
 const resendApiKey = process.env.RESEND_API_KEY;
-const leadsToEmail = process.env.LEADS_TO_EMAIL || 'pedagogico@snowfieldlanguages.com.br';
+const leadsToEmail = process.env.LEADS_TO_EMAIL || 'pedagogico@snowfieldlanguages.com';
+// O domínio do remetente precisa estar verificado no Resend (resend.com/domains).
+const fromEmail = process.env.RESEND_FROM_EMAIL || 'Snowfield Languages <noreply@snowfieldlanguages.com>';
 
 export async function sendLeadEmail(lead: LeadFormData, options?: { subject?: string; isTestResult?: boolean; testDetails?: string }) {
   const audienceLabel = {
@@ -61,7 +63,7 @@ export async function sendLeadEmail(lead: LeadFormData, options?: { subject?: st
 
   if (!resendApiKey) {
     console.log('\n======================================================');
-    console.log('📌 [RESEND MOCK / DESENVOLVIMENTO - SEM CHAVE RESEND]');
+    console.warn('📌 [RESEND MOCK] RESEND_API_KEY não configurada: o e-mail NÃO foi enviado.');
     console.log(`Para: ${leadsToEmail}`);
     console.log(`Assunto: ${defaultSubject}`);
     console.log('Dados do Lead:', lead);
@@ -75,8 +77,9 @@ export async function sendLeadEmail(lead: LeadFormData, options?: { subject?: st
   try {
     const resend = new Resend(resendApiKey);
     const { data, error } = await resend.emails.send({
-      from: 'Snowfield Languages <noreply@snowfieldlanguages.com.br>',
+      from: fromEmail,
       to: [leadsToEmail],
+      ...(lead.email ? { replyTo: lead.email } : {}),
       subject: defaultSubject,
       html: htmlContent,
     });

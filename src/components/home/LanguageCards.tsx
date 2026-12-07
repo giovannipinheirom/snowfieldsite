@@ -12,7 +12,7 @@ export const LanguageCards: React.FC = () => {
             Os idiomas
           </h2>
           <p className="mt-2 text-base text-secondary-600">
-            Também damos aulas de japonês e de português para estrangeiros. É só chamar no WhatsApp.
+            Escolha um idioma para ver como são as aulas e já aprender algumas frases.
           </p>
         </div>
 

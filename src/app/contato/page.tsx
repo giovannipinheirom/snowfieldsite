@@ -3,12 +3,10 @@ import type { Metadata } from 'next';
 import { siteConfig } from '@/content/site';
 import { whatsappLink } from '@/lib/whatsapp';
 import { PreEnrollmentForm } from '@/components/forms/PreEnrollmentForm';
-import { PlaceholderBadge } from '@/components/ui/PlaceholderBadge';
 import { 
   Phone, 
   Mail, 
   Clock, 
-  MapPinOff, 
   MessageCircle, 
   Send 
 } from 'lucide-react';
@@ -28,7 +26,7 @@ export default function ContatoPage() {
             Contato
           </h1>
           <p className="text-base sm:text-lg text-secondary-600 leading-relaxed">
-            O jeito mais rápido é o WhatsApp. Quem responde é a Manu.
+            O jeito mais rápido é o WhatsApp.
           </p>
         </div>
 
@@ -115,20 +113,8 @@ export default function ContatoPage() {
                     <span>Horário de Atendimento</span>
                   </div>
                   <div className="text-sm font-bold text-secondary-900 pt-1">
-                    {siteConfig.officeHours.time},{' '}
-                    <PlaceholderBadge text={siteConfig.officeHours.daysPlaceholder} />
+                    {siteConfig.officeHours.days}, das {siteConfig.officeHours.time}
                   </div>
-                </div>
-
-                {/* Aviso sem sede física */}
-                <div className="p-4 rounded-2xl bg-secondary-100/70 border border-secondary-200 text-xs text-secondary-600 space-y-1">
-                  <div className="font-bold text-secondary-800 flex items-center gap-1.5">
-                    <MapPinOff className="w-4 h-4 text-primary-600" />
-                    <span>Atendimento Descentralizado:</span>
-                  </div>
-                  <p>
-                    {siteConfig.locationDescription}
-                  </p>
                 </div>
               </div>
             </div>

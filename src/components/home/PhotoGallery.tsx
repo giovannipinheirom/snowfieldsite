@@ -37,7 +37,7 @@ export const PhotoGallery: React.FC = () => {
                 alt={p.alt}
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-105"
               />
               <figcaption
                 className="absolute bottom-3 left-3 bg-white/95 rounded-xl px-3 py-0.5 font-hand text-lg sm:text-xl text-secondary-800 shadow"

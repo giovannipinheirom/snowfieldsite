@@ -115,7 +115,13 @@ export const PreEnrollmentForm: React.FC<PreEnrollmentFormProps> = ({
         mim: 'mim',
         empresa: 'minha empresa',
       };
-      const waMsg = `Olá! Acabei de enviar meu contato pelo site. Meu nome é ${formData.name}, quero aulas de ${formData.language} para ${audienceNames[formData.audience]}${formData.studentAge ? ` (idade: ${formData.studentAge} anos)` : ''}${formData.companyName ? ` na empresa ${formData.companyName}` : ''}. Podemos conversar?`;
+      const extras = [
+        formData.modality && `Modalidade: ${formData.modality}`,
+        formData.goal && `Objetivo: ${formData.goal}`,
+        formData.bestTimeToContact && `Melhor horário: ${formData.bestTimeToContact}`,
+        formData.message && `Mensagem: ${formData.message}`,
+      ].filter(Boolean);
+      const waMsg = `Olá! Acabei de enviar meu contato pelo site. Meu nome é ${formData.name}, quero aulas de ${formData.language} para ${audienceNames[formData.audience]}${formData.studentAge ? ` (idade: ${formData.studentAge} anos)` : ''}${formData.companyName ? ` na empresa ${formData.companyName}` : ''}.${extras.length ? `\n${extras.join('\n')}` : ''}\nPodemos conversar?`;
       
       setWhatsappSummaryMessage(waMsg);
       setSuccessModalOpen(true);

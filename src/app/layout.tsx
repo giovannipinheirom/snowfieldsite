@@ -36,12 +36,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.snowfieldlanguages.com.br'),
+  metadataBase: new URL('https://www.snowfieldlanguages.com'),
   title: {
     default: 'Snowfield Languages | Aulas Divertidas e Personalizadas de Idiomas',
     template: '%s | Snowfield Languages',
   },
-  description: 'Escola de idiomas com aulas divertidas e personalizadas de 4 a 90 anos. Presencial em condomínios e empresas em São Bernardo do Campo (SP) e online para todo o Brasil.',
+  description: 'Escola de idiomas com aulas divertidas e personalizadas para todas as idades. Presencial em condomínios e empresas em São Bernardo do Campo (SP) e online para todo o Brasil.',
   keywords: [
     'escola de inglês em São Bernardo do Campo',
     'aulas de inglês online',
@@ -58,15 +58,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    url: 'https://www.snowfieldlanguages.com.br',
+    url: 'https://www.snowfieldlanguages.com',
     siteName: 'Snowfield Languages',
     title: 'Snowfield Languages | aulas divertidas e personalizadas',
-    description: 'Aulas online para todo o Brasil e o mundo, e presenciais em condomínios e empresas em São Bernardo do Campo. De 4 a 90 anos.',
+    description: 'Aulas online para todo o Brasil e o mundo, e presenciais em condomínios e empresas em São Bernardo do Campo. Aulas para todas as idades.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Snowfield Languages',
-    description: 'Aulas divertidas e personalizadas de idiomas de 4 a 90 anos.',
+    description: 'Aulas divertidas e personalizadas de idiomas para todas as idades.',
   },
   robots: {
     index: true,

@@ -38,7 +38,7 @@ export const Hero: React.FC = () => {
             </h1>
 
             <p className="text-lg sm:text-xl text-secondary-600 leading-relaxed max-w-xl">
-              De 4 a 90 anos, online ou presencial em São Bernardo do Campo. A gente conhece a sua história e monta a aula a partir do que você gosta.
+              Aulas para todas as idades, online ou presencial em São Bernardo do Campo. A gente conhece a sua história e monta a aula a partir do que você gosta.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
@@ -75,7 +75,7 @@ export const Hero: React.FC = () => {
                 ))}
               </div>
               <span className="text-sm text-secondary-600 group-hover:text-primary-700 underline-offset-4 group-hover:underline">
-                Conheça as professoras
+                Conheça a nossa rede de professores
               </span>
             </Link>
           </div>

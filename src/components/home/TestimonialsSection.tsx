@@ -21,7 +21,7 @@ export const TestimonialsSection: React.FC = () => {
 
         <div className="columns-1 md:columns-2 lg:columns-3 gap-6 [&>*]:mb-6">
           {testimonialsData.map((item, i) => {
-            const initials = item.authorName.split(' ').map((n) => n[0]).slice(0, 2).join('');
+            const initials = item.authorName.charAt(0);
             return (
               <figure
                 key={item.id}
@@ -38,7 +38,7 @@ export const TestimonialsSection: React.FC = () => {
                   <div>
                     <div className="font-bold text-sm text-secondary-900">{item.authorName}</div>
                     <div className="text-xs text-secondary-500">
-                      {item.roleOrProfile} • <span className="text-primary-600 font-medium">{item.languageOrCourse}</span>
+                      {item.roleOrProfile && <>{item.roleOrProfile} • </>}<span className="text-primary-600 font-medium">{item.languageOrCourse}</span>
                     </div>
                   </div>
                 </figcaption>

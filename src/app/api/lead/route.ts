@@ -58,6 +58,10 @@ export async function POST(req: NextRequest) {
     // 4. Envio de e-mail / Log defensivo
     const result = await sendLeadEmail(parsed.data as LeadFormData);
 
+    if (!result.success) {
+      return NextResponse.json({ success: false, error: 'Não foi possível enviar seus dados agora. Tente novamente ou nos chame no WhatsApp.' }, { status: 502 });
+    }
+
     return NextResponse.json({ success: true, simulated: result.simulated });
   } catch (err: any) {
     console.error('Erro no handler /api/lead:', err);

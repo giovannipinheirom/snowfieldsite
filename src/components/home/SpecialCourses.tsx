@@ -4,8 +4,8 @@ import { ArrowRight } from 'lucide-react';
 
 const courses = [
   {
-    title: 'Intensivo para viagens',
-    text: 'De 4 a 8 semanas treinando o que você vai precisar na viagem: aeroporto, imigração, hotel, restaurante, compras e imprevistos.',
+    title: 'Intensivo de inglês para viagem',
+    text: 'Curso em videoaulas, com 12 horas à sua disposição: aeroporto, imigração, hotel, restaurante, compras e imprevistos. Você faz no seu ritmo.',
     href: '/intensivo-para-viagens',
     linkText: 'Ver o intensivo',
   },

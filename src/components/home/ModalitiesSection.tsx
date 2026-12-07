@@ -30,7 +30,7 @@ const modalities = [
     title: 'Na sua empresa',
     where: 'Presencial ou online',
     description:
-      'Foi assim que a escola começou, em 2019, dentro de empresas como Serasa Experian e Banco Volkswagen. Reuniões simuladas, case studies e o vocabulário do seu setor.',
+      'Foi assim que a escola começou, em 2019, dentro de empresas como a Serasa Experian. Reuniões simuladas, case studies e o vocabulário do seu setor.',
     link: '/aulas-corporativas',
     linkText: 'Pedir uma proposta',
   },
@@ -45,7 +45,7 @@ export const ModalitiesSection: React.FC = () => {
             Onde acontecem as aulas
           </h2>
           <p className="mt-3 text-base text-secondary-600">
-            Não temos sede física. Preferimos ir até onde o aluno está.
+            Online de qualquer lugar ou presencial em São Bernardo do Campo.
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export const ModalitiesSection: React.FC = () => {
           {modalities.map((item) => (
             <article key={item.title} className="flex flex-col">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-5">
-                <Image src={item.photo} alt={item.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                <Image src={item.photo} alt={item.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-[50%_25%]" />
               </div>
               <span className="text-sm text-secondary-500">{item.where}</span>
               <h3 className="text-2xl font-bold text-secondary-900 mt-1 mb-3">{item.title}</h3>

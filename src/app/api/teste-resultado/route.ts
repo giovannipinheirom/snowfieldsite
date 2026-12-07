@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sendLeadEmail } from '@/lib/email';
 import { LeadFormData } from '@/types';
+import { englishQuestions } from '@/content/questoes/ingles';
+
+function escapeHtml(str: string): string {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
 const testResultSchema = z.object({
   name: z.string().min(2, 'Nome é obrigatório'),
@@ -47,12 +52,29 @@ export async function POST(req: NextRequest) {
           .map(([lvl, score]) => `<li>Nível ${lvl}: ${score} acertos</li>`)
           .join('')}
       </ul>
-      <details>
-        <summary style="cursor: pointer; color: #0a9cc0; font-weight: bold;">Ver respostas individuais</summary>
-        <pre style="background: #e6eff3; padding: 10px; border-radius: 4px; font-size: 12px; margin-top: 8px;">
-${JSON.stringify(data.answers, null, 2)}
-        </pre>
-      </details>
+      <h4 style="margin: 16px 0 8px 0;">Perguntas e respostas do aluno:</h4>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <tr style="background: #e6eff3; text-align: left;">
+          <th style="padding: 6px; border: 1px solid #cddde5;">#</th>
+          <th style="padding: 6px; border: 1px solid #cddde5;">Pergunta</th>
+          <th style="padding: 6px; border: 1px solid #cddde5;">Resposta do aluno</th>
+          <th style="padding: 6px; border: 1px solid #cddde5;">Resposta correta</th>
+        </tr>
+        ${englishQuestions
+          .map((q, i) => {
+            const chosenId = data.answers[String(q.id)];
+            const chosen = q.options.find((o) => o.id === chosenId);
+            const correct = q.options.find((o) => o.id === q.correctOptionId);
+            const ok = chosenId === q.correctOptionId;
+            return `<tr>
+              <td style="padding: 6px; border: 1px solid #cddde5;">${i + 1} (${q.level})</td>
+              <td style="padding: 6px; border: 1px solid #cddde5;">${escapeHtml(q.question)}</td>
+              <td style="padding: 6px; border: 1px solid #cddde5; color: ${ok ? '#15803d' : '#b91c1c'};">${ok ? '✔' : '✘'} ${chosen ? escapeHtml(chosen.text) : '(sem resposta)'}</td>
+              <td style="padding: 6px; border: 1px solid #cddde5;">${correct ? escapeHtml(correct.text) : ''}</td>
+            </tr>`;
+          })
+          .join('')}
+      </table>
     `;
 
     const leadPayload: LeadFormData = {
@@ -68,11 +90,15 @@ ${JSON.stringify(data.answers, null, 2)}
 
     const subject = `[Teste de Nível] ${data.name} – Nível ${data.level} (${data.totalScore}/${data.totalQuestions})`;
 
-    await sendLeadEmail(leadPayload, {
+    const sent = await sendLeadEmail(leadPayload, {
       subject,
       isTestResult: true,
       testDetails,
     });
+
+    if (!sent.success) {
+      return NextResponse.json({ success: false, error: 'Falha ao enviar e-mail' }, { status: 502 });
+    }
 
     return NextResponse.json({ success: true });
   } catch (err: any) {

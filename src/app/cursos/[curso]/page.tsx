@@ -58,7 +58,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
     provider: {
       '@type': 'EducationalOrganization',
       name: 'Snowfield Languages',
-      sameAs: 'https://www.snowfieldlanguages.com.br',
+      sameAs: 'https://www.snowfieldlanguages.com',
     },
     educationalLevel: course.audience,
     courseMode: course.format === 'Online' ? 'online' : 'blended',

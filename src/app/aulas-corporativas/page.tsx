@@ -52,7 +52,7 @@ export default function AulasCorporativasPage() {
             Idiomas para a sua equipe
           </h1>
           <p className="text-base sm:text-lg text-secondary-600 leading-relaxed">
-            A Snowfield começou em 2019 dando aula dentro de empresas como Serasa Experian e Banco Volkswagen. Hoje atendemos times presenciais em São Bernardo do Campo e online no Brasil inteiro.
+            A Snowfield começou em 2019 dando aula dentro de empresas como a Serasa Experian. Hoje atendemos times presenciais em São Bernardo do Campo e online no Brasil inteiro.
           </p>
 
           <div className="pt-2">

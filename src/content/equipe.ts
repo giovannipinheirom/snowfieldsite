@@ -32,15 +32,6 @@ export const teamData: TeamMember[] = [
     photo: '/equipe/barbara.jpg',
   },
   {
-    slug: 'bella',
-    name: 'Bella',
-    role: 'Professora',
-    languages: ['Inglês'],
-    bio: 'Bella é artista e ama crianças. Comunicativa e divertida, as crianças adoram a teacher Bella.',
-    funFact: 'a teacher das crianças',
-    photo: '/equipe/bella.jpg',
-  },
-  {
     slug: 'isadora',
     name: 'Isadora',
     role: 'Professora',
@@ -59,12 +50,12 @@ export const teamData: TeamMember[] = [
     photo: '/equipe/priscila.jpg',
   },
   {
-    slug: 'manoela',
-    name: 'Manoela',
-    role: 'Atendimento & Redes Sociais',
+    slug: 'atendimento',
+    name: 'Atendimento',
+    role: 'WhatsApp & redes sociais',
     languages: [],
-    bio: 'Santista roxa, a Manu é quem vai responder suas mensagens e usar toda a sua criatividade em nossas redes sociais.',
+    bio: 'É quem responde suas mensagens, tira suas dúvidas e cuida das nossas redes sociais.',
     funFact: 'quem te atende no WhatsApp',
-    photo: '/equipe/manoela.jpg',
+    photo: '/equipe/atendimento.jpg',
   },
 ];

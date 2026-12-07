@@ -12,9 +12,6 @@ export const FinalCTA: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-secondary-900 tracking-tight">
               Vamos conversar?
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-secondary-600 max-w-xl mx-auto">
-              Deixe seu contato e a gente te chama para entender o que você procura e indicar a turma certa.
-            </p>
           </div>
 
           <PreEnrollmentForm isCompact={true} className="shadow-sm" />

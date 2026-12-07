@@ -258,7 +258,7 @@ export const LevelTestWizard: React.FC = () => {
               {result.recommendedCourse}
             </div>
             <p className="text-xs text-primary-800 leading-relaxed mb-4">
-              Nossos professores adaptam o material para preencher lacunas de vocabulário e acelerar sua fala sem estresse.
+              Nossa rede de professores adapta o material para preencher lacunas de vocabulário e acelerar sua fala sem estresse.
             </p>
             {result.courseSlug && (
               <Link

@@ -2,18 +2,13 @@ import { FaqItem } from '@/types';
 
 export const faqData: FaqItem[] = [
   {
-    question: 'A Snowfield Languages possui sede física?',
-    answer: 'Não. A Snowfield Languages opera sem sede física aberta ao público para oferecer máxima comodidade aos alunos e otimizar custos. Nossas aulas presenciais acontecem diretamente em condomínios e empresas em São Bernardo do Campo (SP), e nossas aulas online atendem alunos em qualquer estado do Brasil e no exterior.',
-    category: 'geral',
-  },
-  {
     question: 'Para quais faixas etárias as aulas são indicadas?',
-    answer: 'Atendemos alunos de 4 a 90 anos, com qualquer nível de escolaridade. Temos programas pedagógicos desenvolvidos especificamente para crianças pequenas (lúdico e sensorial), adolescentes (escolar, vestibulares e intercâmbio), adultos (carreira, viagens e certificações) e melhor idade (cognição e conversação descontraída).',
+    answer: 'Temos aulas para todas as idades, com qualquer nível de escolaridade. Temos programas pedagógicos desenvolvidos especificamente para crianças pequenas (lúdico e sensorial), adolescentes (escolar, vestibulares e intercâmbio), adultos (carreira, viagens e certificações) e melhor idade (cognição e conversação descontraída).',
     category: 'aulas',
   },
   {
     question: 'Como funcionam as aulas em condomínios residenciais?',
-    answer: 'Nossos professores vão até o seu condomínio em São Bernardo do Campo nos dias e horários combinados. As aulas ocorrem em salas de estudo, salão de festas ou espaço comunitário do prédio, reunindo turmas pequenas divididas por faixa etária ou aulas particulares. Seus filhos aprendem com segurança sem sair de casa.',
+    answer: 'Nossa rede de professores vai até o seu condomínio em São Bernardo do Campo nos dias e horários combinados. As aulas ocorrem em salas de estudo, salão de festas ou espaço comunitário do prédio, reunindo turmas pequenas divididas por faixa etária ou aulas particulares. Seus filhos aprendem com segurança sem sair de casa.',
     category: 'condominios',
   },
   {

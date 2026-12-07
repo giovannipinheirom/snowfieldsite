@@ -12,13 +12,14 @@ import { PhotoGallery } from '@/components/home/PhotoGallery';
 import { TeamSection } from '@/components/home/TeamSection';
 import { FAQSection } from '@/components/home/FAQSection';
 import { FinalCTA } from '@/components/home/FinalCTA';
+import { TranslationsStrip } from '@/components/home/TranslationsStrip';
 import { siteConfig } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Snowfield Languages | aulas divertidas e personalizadas de idiomas',
-  description: 'Aulas de inglês e idiomas para alunos de 4 a 90 anos. Modalidades online para todo o Brasil e presenciais em condomínios e empresas em São Bernardo do Campo.',
+  description: 'Aulas de inglês e idiomas para todas as idades. Modalidades online para todo o Brasil e presenciais em condomínios e empresas em São Bernardo do Campo.',
   alternates: {
-    canonical: 'https://www.snowfieldlanguages.com.br',
+    canonical: 'https://www.snowfieldlanguages.com',
   },
 };
 
@@ -28,9 +29,9 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: siteConfig.name,
-    description: 'Escola de idiomas com aulas divertidas e personalizadas para alunos de 4 a 90 anos.',
-    url: 'https://www.snowfieldlanguages.com.br',
-    logo: 'https://www.snowfieldlanguages.com.br/logo-badge.png',
+    description: 'Escola de idiomas com aulas divertidas e personalizadas para todas as idades.',
+    url: 'https://www.snowfieldlanguages.com',
+    logo: 'https://www.snowfieldlanguages.com/logo-badge.png',
     email: siteConfig.email,
     telephone: siteConfig.whatsapp.number,
     foundingDate: `${siteConfig.sinceYear}-01-01`,
@@ -66,6 +67,7 @@ export default function HomePage() {
       <TeamSection />
       <ModalitiesSection />
       <SpecialCourses />
+      <TranslationsStrip />
       <TestimonialsSection />
       <FAQSection />
       <FinalCTA />
